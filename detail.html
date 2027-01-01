@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Alat Kesehatan — RSU dr. Suyudi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="detail-page">
+  <div class="detail-shell">
+    <!-- Clean Apple Header Bar -->
+    <div class="detail-hospital-bar">
+      <div style="display:flex; align-items:center; gap:0.65rem;">
+        <div class="brand-logo" style="width:36px; height:36px; border-radius:10px;" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 6v12M6 12h12"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:700; font-size:0.95rem; color:var(--text-primary); line-height:1.15;">RSU dr. Suyudi</div>
+          <div style="font-size:0.74rem; color:var(--text-muted);">Kartu Profil Alat Kesehatan</div>
+        </div>
+      </div>
+      <a href="index.html" class="btn btn-secondary btn-sm">Inventaris</a>
+    </div>
+
+    <!-- Main Apple Profile Card -->
+    <main class="detail-card" id="detailContainer">
+      <div style="padding:2.5rem 1.25rem; text-align:center; color:var(--text-muted); font-size:0.9rem;">
+        Memuat profil alat kesehatan...
+      </div>
+    </main>
+
+    <footer style="text-align:center; margin-top:1.15rem; font-size:0.76rem; color:var(--text-muted);">
+      &copy; RSU dr. Suyudi &bull; Sistem Inventaris Alkes
+    </footer>
+  </div>
+
+  <!-- Floating WhatsApp Customer Service Button -->
+  <div class="wa-fab-wrap no-print">
+    <span class="wa-fab-pill">Customer Service</span>
+    <a
+      id="waFloatingLink"
+      href="https://wa.me/6285719916327?text=Halo%20Customer%20Service%20Inventaris%20Alkes%20RSU%20dr.%20Suyudi%2C%20saya%20butuh%20bantuan."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="wa-fab"
+      aria-label="Customer Service WhatsApp"
+      title="Customer Service WhatsApp"
+    >
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <path d="M16.01 3.2C8.94 3.2 3.2 8.94 3.2 16.01c0 2.26.6 4.47 1.73 6.41L3.1 28.8l6.54-1.72a12.77 12.77 0 0 0 6.37 1.7c7.07 0 12.81-5.74 12.81-12.81S23.08 3.2 16.01 3.2zm0 23.38c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.88 1.02 1.04-3.78-.27-.43a10.6 10.6 0 0 1-1.63-5.67c0-5.86 4.77-10.63 10.63-10.63 5.86 0 10.63 4.77 10.63 10.63 0 5.86-4.77 10.63-10.66 10.72zm5.83-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.48 4.84.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+      </svg>
+    </a>
+  </div>
+
+  <script src="js/alkes-store.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

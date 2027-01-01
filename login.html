@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#062220" />
+  <title>Login - Inventaris Alkes RSU dr. Suyudi</title>
+  <link rel="stylesheet" href="css/login.css" />
+  <script src="js/auth-credentials.js"></script>
+  <script src="js/auth.js"></script>
+</head>
+
+<body class="login-page">
+  <main class="login-shell">
+    <section class="brand-panel" aria-label="Sistem Inventaris Alkes RSU dr. Suyudi">
+      <div class="brand-panel-inner">
+        <a class="brand-lockup" href="login.html" aria-label="Inventaris Alkes RSU dr. Suyudi">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-name">
+            <strong>Inventaris Alkes</strong>
+            <small>RSU dr. Suyudi · Paciran, Lamongan</small>
+          </span>
+        </a>
+
+        <div class="brand-main">
+          <div class="brand-copy">
+            <span class="brand-kicker">SISTEM INVENTARIS MEDIS</span>
+            <h1>Inventaris alat kesehatan.</h1>
+            <p>Data 446 alat dari 20 unit pelayanan RSU dr. Suyudi.</p>
+          </div>
+
+          <div class="inventory-showcase">
+            <div class="inventory-count" aria-label="446 alat di 20 unit pelayanan">
+              <strong>446</strong>
+              <span>alat terdata</span>
+              <small>20 unit pelayanan</small>
+            </div>
+
+            <article class="record-slip" aria-label="Contoh data aset dari inventaris">
+              <div class="record-heading">
+                <span>IDENTITAS ASET</span>
+                <span>IGD</span>
+              </div>
+              <div class="record-body">
+                <span class="record-unit">AMBD.1 · GEA</span>
+                <strong>Ambubag Dewasa</strong>
+                <code>IGD/AMBD/02/20</code>
+              </div>
+              <div class="record-footer">
+                <span>Kondisi</span>
+                <strong>Baik</strong>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="brand-footer">Inventaris internal <span aria-hidden="true">·</span> RSU dr. Suyudi</footer>
+      </div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="loginTitle">
+      <div class="login-panel-inner">
+        <div class="login-form-content">
+          <header class="login-heading">
+            <h2 id="loginTitle">Masuk</h2>
+            <p>Masukkan akun petugas untuk membuka dashboard inventaris.</p>
+          </header>
+
+          <form id="loginForm" class="login-form" novalidate>
+            <div class="field-group">
+              <label for="username">Nama pengguna</label>
+              <div class="input-shell">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="3.5" />
+                  <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
+                </svg>
+                <input id="username" name="username" type="text" autocomplete="username"
+                  placeholder="Nama pengguna" required autofocus />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="password">Kata sandi</label>
+              <div class="input-shell password-control">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4.5" y="10" width="15" height="11" rx="2.5" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>
+                <input id="password" name="password" type="password" autocomplete="current-password"
+                  placeholder="Kata sandi" required />
+                <button class="password-toggle" id="passwordToggle" type="button" aria-label="Tampilkan kata sandi"
+                  aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                    <circle cx="12" cy="12" r="3" />
+                    <path class="eye-slash" d="m4 4 16 16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button class="login-submit" id="loginSubmit" type="submit">
+              <span>Masuk</span>
+              <span class="button-spinner" aria-hidden="true"></span>
+            </button>
+
+            <p class="login-error" id="loginError" role="alert" aria-live="polite" hidden>
+              Nama pengguna atau kata sandi tidak sesuai.
+            </p>
+          </form>
+
+          <a class="access-help" href="https://wa.me/6285719916327" target="_blank" rel="noopener noreferrer">
+            Butuh bantuan akses?
+          </a>
+        </div>
+
+        <footer class="login-panel-footer">© 2027 RSU dr. Suyudi <span aria-hidden="true">·</span> Paciran, Lamongan</footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+
+</html>

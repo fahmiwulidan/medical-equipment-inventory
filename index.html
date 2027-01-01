@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id" data-auth-required>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventaris Alkes - RSU dr. Suyudi</title>
+  <script src="js/auth-credentials.js"></script>
+  <script src="js/auth.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Sticky Frosted Glass Navbar (2 Tabs) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6v12M6 12h12" />
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Inventaris Alkes</h1>
+          <span>RSU dr. Suyudi Paciran - Lamongan</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link active">Inventaris</a>
+        <a href="cetak-stiker.html" class="nav-link">Cetak QR</a>
+        <button type="button" class="nav-link logout-button" data-auth-logout aria-label="Keluar" title="Keluar">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17H8" />
+            <path d="M12 6l4 4-4 4M16 10H7" />
+          </svg>
+          <span class="logout-label">Keluar</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Page Header & 3 Main Actions -->
+    <div class="page-header">
+      <div>
+        <h2>Daftar Alat Kesehatan</h2>
+        <p id="dataSourceInfo">Memuat data inventaris...</p>
+      </div>
+
+      <div class="header-actions">
+        <input type="file" id="excelFileInput" accept=".xlsx,.xls" hidden />
+
+        <button type="button" id="btnAddAlkes" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Tambah Alat
+        </button>
+
+        <!-- Import Excel + Info Popover -->
+        <div class="import-group" id="importGroup">
+          <button type="button" id="btnImportExcel" class="btn btn-teal-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            Import Excel
+          </button>
+          <button type="button" id="btnImportInfo" class="info-trigger" aria-label="Cara Import Data Excel"
+            aria-expanded="false" aria-controls="importPopover">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+              stroke-linecap="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+          </button>
+
+          <div class="popover-backdrop" id="popoverBackdrop"></div>
+          <div class="import-popover" id="importPopover" role="dialog" aria-labelledby="popoverTitle">
+            <div class="popover-head">
+              <h4 class="popover-title" id="popoverTitle">Cara Upload Data Excel</h4>
+              <button type="button" class="popover-close" id="btnClosePopover" aria-label="Tutup">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+            <ol class="popover-steps">
+              <li>Unduh template di bawah (sudah rapi per ruangan).</li>
+              <li>Isi data alat sesuai tab ruangan. Pada kolom Kondisi, cukup beri tanda centang atau isi
+                &ldquo;Baik&rdquo;/&ldquo;Buruk&rdquo;.</li>
+              <li>Simpan file, lalu klik tombol Import Excel.</li>
+            </ol>
+            <button type="button" id="btnDownloadTemplate" class="btn btn-primary btn-sm" style="width:100%;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Unduh Template Excel (.xlsx)
+            </button>
+          </div>
+        </div>
+
+        <button type="button" id="btnExportExcel" class="btn btn-secondary"
+          data-tooltip="Unduh seluruh data inventaris saat ini ke file Excel 20 sheet">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <path d="M8 13h8M8 17h8" />
+          </svg>
+          Export Excel
+        </button>
+      </div>
+    </div>
+
+    <!-- Contextual Empty Banner -->
+    <div id="emptyBanner" class="alert-banner" style="display: none;">
+      <div>
+        <strong>Data inventaris masih kosong.</strong>
+        Pilih file Excel format 20 sheet ruangan melalui tombol <strong>Import Excel</strong>, atau mulai dengan
+        menambahkan alat baru.
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" id="btnLoadSample" class="btn btn-secondary btn-sm">Muat Data Contoh</button>
+        <button type="button" id="btnBannerImport" class="btn btn-primary btn-sm">Pilih File Excel</button>
+      </div>
+    </div>
+
+    <!-- 4 Apple-Style Summary Cards (2x2 on mobile, 4 cols on desktop) -->
+    <section class="stats-grid" aria-label="Ringkasan Statistik Alkes">
+      <button type="button" class="stat-card" id="cardTotalFilter" title="Tampilkan semua alat">
+        <div>
+          <div class="stat-label">Total Alat</div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-sub" id="statTotalQty">0 unit di 0 ruangan</div>
+        </div>
+        <div class="stat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        </div>
+      </button>
+
+      <button type="button" class="stat-card stat-good" id="cardGoodFilter" title="Filter alat Kondisi Baik">
+        <div>
+          <div class="stat-label">Kondisi Baik</div>
+          <div class="stat-value" id="statBaik">0</div>
+          <div class="stat-sub" id="statBaikPct">0% siap pakai</div>
+        </div>
+        <div class="stat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+        </div>
+      </button>
+
+      <button type="button" class="stat-card stat-bad" id="cardBadFilter" title="Filter alat Kondisi Buruk">
+        <div>
+          <div class="stat-label">Kondisi Buruk</div>
+          <div class="stat-value" id="statBuruk">0</div>
+          <div class="stat-sub" id="statBurukPct">0% perlu perbaikan</div>
+        </div>
+        <div class="stat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+        </div>
+      </button>
+
+      <button type="button" class="stat-card stat-cal" id="cardCalAlert" title="Filter alat perlu kalibrasi">
+        <div>
+          <div class="stat-label">Perlu Kalibrasi</div>
+          <div class="stat-value" id="statKalibrasi">0</div>
+          <div class="stat-sub" id="statKalibrasiDetail">0 lewat, 0 mendekati</div>
+        </div>
+        <div class="stat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+        </div>
+      </button>
+    </section>
+
+    <!-- Main Inventory Card (Single Clean Toolbar + Responsive Table/Cards) -->
+    <section class="card">
+      <div class="toolbar">
+        <div class="input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="search" id="searchInput" class="form-control"
+            placeholder="Cari nama alat, kode, merk, no. seri..." />
+        </div>
+
+        <select id="filterUnit" class="form-control" aria-label="Pilih Unit Ruangan">
+          <option value="">Pilih Unit Ruangan (Semua)</option>
+        </select>
+
+        <select id="filterKondisi" class="form-control" aria-label="Filter Kondisi">
+          <option value="">Semua Kondisi</option>
+          <option value="Baik">Kondisi Baik</option>
+          <option value="Buruk">Kondisi Buruk</option>
+        </select>
+
+        <select id="filterKalibrasi" class="form-control" aria-label="Filter Kalibrasi">
+          <option value="">Semua Kalibrasi</option>
+          <option value="attention">Perlu Kalibrasi (&le;30 hr)</option>
+          <option value="expired">Kadaluarsa</option>
+          <option value="soon">Mendekati (&le;30 hari)</option>
+          <option value="active">Aktif</option>
+          <option value="none">Belum Diatur</option>
+        </select>
+
+        <div style="display:flex; gap:0.45rem; align-items:center;">
+          <button type="button" id="btnPrintSelected" class="btn btn-teal-outline btn-sm" style="display:none;">
+            Cetak QR (<span id="selectedCount">0</span>)
+          </button>
+          <button type="button" id="btnResetFilter" class="btn btn-secondary btn-sm">Reset</button>
+        </div>
+      </div>
+
+      <!-- Desktop Table / Mobile Card List -->
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:36px;">
+                <input type="checkbox" id="checkAllPage" title="Pilih semua di halaman ini" />
+              </th>
+              <th style="width:48px;">No.</th>
+              <th>Kode Inventaris</th>
+              <th>Nama Alat &amp; Merk/Type</th>
+              <th>Unit</th>
+              <th style="width:52px;">Jml</th>
+              <th>No. Seri &amp; AKL/AKD</th>
+              <th>Kondisi</th>
+              <th>Tahun</th>
+              <th>Habis Kalibrasi</th>
+              <th style="width:122px;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyTableState" class="empty-state" style="display:none;">
+        <div class="empty-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <line x1="9" y1="15" x2="15" y2="15" />
+          </svg>
+        </div>
+        <h3>Tidak ada data alat yang ditampilkan</h3>
+        <p id="emptyTableMsg">Silakan import file Excel inventaris atau tambahkan alat kesehatan baru.</p>
+      </div>
+
+      <div class="table-footer">
+        <div style="font-size:0.83rem; color:var(--text-muted);" id="paginationInfo">Menampilkan 0 data</div>
+        <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+          <select id="pageSizeSelect" class="form-control"
+            style="width:auto; padding:0.38rem 0.65rem; font-size:0.82rem;">
+            <option value="25">25 / hal</option>
+            <option value="50">50 / hal</option>
+            <option value="100">100 / hal</option>
+          </select>
+          <div class="pagination" id="paginationControls"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Add / Edit Alkes -->
+  <div class="modal-backdrop" id="alkesModal" role="dialog" aria-modal="true" aria-labelledby="alkesModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="alkesModalTitle">Tambah Alat Kesehatan</h3>
+        <button type="button" class="btn-close-circle" data-close-modal="alkesModal" aria-label="Tutup">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="alkesForm" class="modal-form" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="fieldId" />
+          <div class="form-grid">
+            <div class="form-group" id="grpUnit">
+              <label for="fieldUnit">Unit Ruangan <span class="req">*</span></label>
+              <select id="fieldUnit" class="form-control" required></select>
+              <span class="form-error">Pilih unit ruangan terlebih dahulu.</span>
+            </div>
+
+            <div class="form-group" id="grpNo">
+              <label for="fieldNo">No. Urut Unit <span class="req">*</span></label>
+              <input type="number" id="fieldNo" class="form-control" min="1" value="1" required />
+              <span class="form-error">Nomor urut minimal 1.</span>
+            </div>
+
+            <div class="form-group full" id="grpNama">
+              <label for="fieldNama">Nama Alat <span class="req">*</span></label>
+              <input type="text" id="fieldNama" class="form-control" placeholder="Contoh: Electrocardiograph (ECG)"
+                required />
+              <span class="form-error">Nama alat wajib diisi.</span>
+            </div>
+
+            <div class="form-group" id="grpSingkatan">
+              <label for="fieldSingkatan">Singkatan Kode <span class="req">*</span></label>
+              <input type="text" id="fieldSingkatan" class="form-control" placeholder="Contoh: ECG" maxlength="12"
+                style="text-transform:uppercase;" required />
+              <span class="form-error">Singkatan wajib diisi (misal: ECG, PM, US).</span>
+            </div>
+
+            <div class="form-group" id="grpTahun">
+              <label for="fieldTahun">Tahun Pengadaan <span class="req">*</span></label>
+              <input type="number" id="fieldTahun" class="form-control" min="1980" max="2099" placeholder="2020"
+                required />
+              <span class="form-error">Masukkan tahun valid (4 digit, misal 2020).</span>
+            </div>
+
+            <div class="form-group full" id="grpKode">
+              <label for="fieldKode">Kode Inventaris <span class="req">*</span></label>
+              <div class="code-preview-box">
+                <input type="text" id="fieldKode" class="form-control"
+                  style="font-family:var(--font-mono); font-weight:700;" placeholder="HD/ECG/01/20" required />
+                <button type="button" id="btnAutoKode" class="btn btn-teal-outline btn-sm"
+                  title="Generate ulang kode otomatis">Auto Generate</button>
+              </div>
+              <span class="form-hint">Format: <code>UNIT/SINGKATAN/NO/TAHUN</code></span>
+              <span class="form-error" id="errKode">Kode inventaris wajib diisi.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="fieldKondisi">Kondisi Alat <span class="req">*</span></label>
+              <select id="fieldKondisi" class="form-control">
+                <option value="Baik">Baik (Siap Pakai)</option>
+                <option value="Buruk">Buruk (Perlu Perbaikan)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="fieldKalibrasi">Habis Masa Kalibrasi</label>
+              <input type="date" id="fieldKalibrasi" class="form-control" />
+            </div>
+
+            <div class="form-group" id="grpJumlah">
+              <label for="fieldJumlah">Jumlah <span class="req">*</span></label>
+              <input type="number" id="fieldJumlah" class="form-control" min="1" value="1" required />
+              <span class="form-error">Jumlah minimal 1.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="fieldMerk">Merk / Type</label>
+              <input type="text" id="fieldMerk" class="form-control" placeholder="Contoh: Mindray BeneHeart R12" />
+            </div>
+
+            <div class="form-group">
+              <label for="fieldSeri">No. Seri</label>
+              <input type="text" id="fieldSeri" class="form-control" placeholder="Contoh: SN-2020-8841" />
+            </div>
+
+            <div class="form-group">
+              <label for="fieldAkl">NO. AKL / AKD</label>
+              <input type="text" id="fieldAkl" class="form-control" placeholder="Contoh: KEMENKES RI AKL 20502910441" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="alkesModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveAlkes">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Replace / Merge Import Excel -->
+  <div class="modal-backdrop" id="importConfirmModal" role="dialog" aria-modal="true"
+    aria-labelledby="importConfirmTitle">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 id="importConfirmTitle">Konfirmasi Import Excel</h3>
+        <button type="button" class="btn-close-circle" data-close-modal="importConfirmModal" aria-label="Tutup">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="importConfirmText" style="margin:0; font-size:0.9rem; color:var(--text-secondary); line-height:1.55;">
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="importConfirmModal">Batal</button>
+        <button type="button" class="btn btn-teal-outline" id="btnImportMerge">Gabungkan (Tambah)</button>
+        <button type="button" class="btn btn-primary" id="btnImportReplace">Ganti Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Import Summary -->
+  <div class="modal-backdrop" id="importModal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-header">
+        <h3>Hasil Import Excel</h3>
+        <button type="button" class="btn-close-circle" data-close-modal="importModal" aria-label="Tutup">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="importSummaryBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="importModal">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Edit Calibration Popover -->
+  <div class="popover-backdrop" id="calPopoverBackdrop"></div>
+  <div class="cal-quick-popover" id="calQuickPopover" role="dialog" aria-labelledby="calQuickTitle">
+    <div class="popover-head" style="margin-bottom:0.5rem;">
+      <div style="min-width:0;">
+        <h4 class="popover-title" id="calQuickTitle">Ubah Masa Kalibrasi</h4>
+        <div class="item-sub" id="calQuickSub" style="margin-top:0.1rem;">-</div>
+      </div>
+      <button type="button" class="popover-close" id="btnCloseCalQuick" aria-label="Tutup">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="form-group">
+      <input type="date" id="quickCalDate" class="form-control" aria-label="Tanggal Habis Kalibrasi" />
+    </div>
+    <div class="cal-quick-actions">
+      <button type="button" id="btnQuickPlusYear" class="btn btn-teal-outline btn-sm">+1 Tahun</button>
+      <button type="button" id="btnQuickClear" class="btn btn-danger-outline btn-sm">Hapus Tanggal</button>
+      <button type="button" id="btnQuickSave" class="btn btn-primary btn-sm" style="margin-left:auto;">Simpan</button>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Floating WhatsApp Customer Service Button -->
+  <div class="wa-fab-wrap no-print">
+    <span class="wa-fab-pill">Customer Service</span>
+    <a href="https://wa.me/6285719916327?text=Halo%20Customer%20Service%20Inventaris%20Alkes%20RSU%20dr.%20Suyudi%2C%20saya%20butuh%20bantuan."
+      target="_blank" rel="noopener noreferrer" class="wa-fab" aria-label="Customer Service WhatsApp"
+      title="Customer Service WhatsApp">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <path
+          d="M16.01 3.2C8.94 3.2 3.2 8.94 3.2 16.01c0 2.26.6 4.47 1.73 6.41L3.1 28.8l6.54-1.72a12.77 12.77 0 0 0 6.37 1.7c7.07 0 12.81-5.74 12.81-12.81S23.08 3.2 16.01 3.2zm0 23.38c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.88 1.02 1.04-3.78-.27-.43a10.6 10.6 0 0 1-1.63-5.67c0-5.86 4.77-10.63 10.63-10.63 5.86 0 10.63 4.77 10.63 10.63 0 5.86-4.77 10.63-10.66 10.72zm5.83-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.48 4.84.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- SheetJS CDN -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="js/alkes-store.js"></script>
+  <script src="js/excel-importer.js"></script>
+  <script src="js/apple-select.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>
